@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva de Animación — Tecnólogo SENA</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f3; color: #1a1a18; min-height: 100vh; }
+  .wrapper { max-width: 900px; margin: 2rem auto; background: #fff; border-radius: 16px; border: 1px solid rgba(0,0,0,0.1); overflow: hidden; }
+
+  /* Hero */
+  .hero { padding: 2rem 1.5rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .hero-tag { display: inline-block; font-size: 11px; font-weight: 600; color: #185FA5; background: #E6F1FB; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .hero h1 { font-size: 22px; font-weight: 600; color: #1a1a18; line-height: 1.3; margin-bottom: 8px; }
+  .hero p { font-size: 14px; color: #5f5e5a; line-height: 1.6; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; padding: 1rem 1.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); flex-wrap: wrap; background: #fff; }
+  .tab { padding: 8px 14px; font-size: 13px; font-weight: 500; border: none; background: none; cursor: pointer; color: #888780; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s; font-family: inherit; }
+  .tab.active { color: #1a1a18; border-bottom-color: #1a1a18; }
+  .tab:hover:not(.active) { color: #1a1a18; }
+
+  /* Sections */
+  .section { display: none; padding: 1.5rem; }
+  .section.active { display: block; }
+
+  /* Filter bar */
+  .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .cat-btn { padding: 5px 14px; font-size: 12px; font-weight: 500; border-radius: 20px; border: 1px solid rgba(0,0,0,0.15); background: #fff; color: #5f5e5a; cursor: pointer; transition: all .15s; font-family: inherit; }
+  .cat-btn.active, .cat-btn:hover { background: #f1efe8; color: #1a1a18; border-color: rgba(0,0,0,0.25); }
+
+  /* Cards grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 1rem 1.25rem; transition: border-color .15s; }
+  .card:hover { border-color: rgba(0,0,0,0.2); }
+  .ch { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .ci { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+  .ct { font-size: 14px; font-weight: 600; color: #1a1a18; line-height: 1.3; }
+  .cs { font-size: 12px; color: #888780; margin-top: 2px; }
+  .cd { font-size: 13px; color: #5f5e5a; line-height: 1.6; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .t-p { background: #EEEDFE; color: #3C3489; }
+  .t-t { background: #E1F5EE; color: #085041; }
+  .t-a { background: #FAEEDA; color: #633806; }
+  .t-c { background: #FAECE7; color: #712B13; }
+  .t-b { background: #E6F1FB; color: #0C447C; }
+  .t-g { background: #EAF3DE; color: #27500A; }
+  .sc-b { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+  .bn { background: #E6F1FB; color: #0C447C; }
+  .bi { background: #E1F5EE; color: #085041; }
+  .bib { background: #EEEDFE; color: #3C3489; }
+  .cl { display: inline-block; margin-top: 10px; font-size: 12px; color: #185FA5; text-decoration: none; }
+  .cl:hover { text-decoration: underline; }
+
+  /* Stats */
+  .stat-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .stat-c { background: #f1efe8; border-radius: 8px; padding: 14px 12px; }
+  .stat-n { font-size: 24px; font-weight: 600; color: #1a1a18; }
+  .stat-l { font-size: 12px; color: #5f5e5a; margin-top: 2px; }
+
+  /* Timeline */
+  .tl { display: flex; flex-direction: column; gap: 12px; }
+  .tl-i { display: flex; gap: 12px; align-items: flex-start; }
+  .td { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .tm { font-size: 12px; font-weight: 600; color: #888780; min-width: 36px; margin-top: 2px; }
+  .tn { font-size: 13px; font-weight: 600; color: #1a1a18; }
+  .tp { font-size: 12px; color: #888780; }
+
+  /* Ruta */
+  .ruta-steps { display: flex; flex-direction: column; gap: 10px; }
+  .rs { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 14px; }
+  .sn { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .st { font-size: 14px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+  .sd { font-size: 13px; color: #5f5e5a; line-height: 1.5; }
+
+  /* Glosario */
+  .glos-list { display: flex; flex-direction: column; gap: 8px; }
+  .glos-item { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 12px 1rem; }
+  .glos-term { font-size: 14px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+  .glos-def { font-size: 13px; color: #5f5e5a; line-height: 1.6; }
+  .glos-cat { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .search-bar { margin-bottom: 1rem; }
+  .search-bar input { width: 100%; padding: 9px 14px; font-size: 13px; border: 1px solid rgba(0,0,0,0.15); border-radius: 8px; background: #fff; color: #1a1a18; font-family: inherit; outline: none; }
+  .search-bar input:focus { border-color: rgba(0,0,0,0.3); }
+
+  .intro-text { font-size: 14px; color: #5f5e5a; margin-bottom: 1.5rem; line-height: 1.6; }
+  .footer { padding: 1rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.08); font-size: 12px; color: #888780; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="hero">
+    <span class="hero-tag">Tecnólogo en Animación Digital — SENA</span>
+    <h1>Guía interactiva de animación para egresados</h1>
+    <p>Festivales, fondos, calendario y glosario clave para proyectarse en la industria audiovisual colombiana e internacional.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('festivales',this)">Festivales</button>
+    <button class="tab" onclick="showTab('fondos',this)">Fondos</button>
+    <button class="tab" onclick="showTab('calendario',this)">Calendario</button>
+    <button class="tab" onclick="showTab('ruta',this)">Ruta del egresado</button>
+    <button class="tab" onclick="showTab('glosario',this)">Glosario</button>
+  </div>
+
+  <!-- FESTIVALES -->
+  <div id="festivales" class="section active">
+    <div class="cat-bar">
+      <button class="cat-btn active" onclick="filterCards('fg','all',this)">Todos</button>
+      <button class="cat-btn" onclick="filterCards('fg','animacion',this)">Solo animación</button>
+      <button class="cat-btn" onclick="filterCards('fg','corto',this)">Cortometraje</button>
+      <button class="cat-btn" onclick="filterCards('fg','digital',this)">Arte digital</button>
+    </div>
+    <div class="grid" id="fg">
+      <div class="card" data-cat="animacion">
+        <div class="ch"><div class="ci" style="background:#E1F5EE">🎬</div><div><div class="ct">Festival de Animación Comfama <span class="sc-b bn">Nacional</span></div><div class="cs">El Retiro, Antioquia — Marzo</div></div></div>
+        <p class="cd">El único festival colombiano dedicado exclusivamente a la animación. Incluye largometrajes internacionales, cortometrajes iberoamericanos, producciones universitarias y el Mercado ELPAUER. Premia con estatuilla y efectivo.</p>
+        <div class="tags"><span class="tag t-t">Stop motion</span><span class="tag t-t">CGI</span><span class="tag t-t">Dibujo animado</span><span class="tag t-t">Universitarios</span></div>
+        <a class="cl" href="https://www.comfama.com/festival-de-animacion/" target="_blank">comfama.com/festival-de-animacion</a>
+      </div>
+      <div class="card" data-cat="animacion">
+        <div class="ch"><div class="ci" style="background:#EEEDFE">🏆</div><div><div class="ct">ANDIMOTION <span class="sc-b bn">Nacional</span></div><div class="cs">Bogotá — Agosto/Septiembre</div></div></div>
+        <p class="cd">Festival universitario de animación híbrida. Plataforma de visibilización para estudiantes con categorías de videojuegos y realidades mixtas. Desde 2016 conecta jóvenes animadores con la industria.</p>
+        <div class="tags"><span class="tag t-p">Universitario</span><span class="tag t-p">Videojuegos</span><span class="tag t-p">VR/XR</span></div>
+        <a class="cl" href="https://www.facebook.com/andimotionfestival/" target="_blank">facebook.com/andimotionfestival</a>
+      </div>
+      <div class="card" data-cat="corto">
+        <div class="ch"><div class="ci" style="background:#FAEEDA">🎞️</div><div><div class="ct">Bogoshorts <span class="sc-b bn">Nacional</span></div><div class="cs">Bogotá — Diciembre</div></div></div>
+        <p class="cd">Festival de cortometrajes calificador para los Premios Oscar y los Goya. Incluye categoría oficial de Mejor Animación en competencia nacional e internacional.</p>
+        <div class="tags"><span class="tag t-a">Oscar-eligible</span><span class="tag t-a">Goya-eligible</span><span class="tag t-a">Competencia VR</span></div>
+        <a class="cl" href="https://festival.bogoshorts.com" target="_blank">bogoshorts.com</a>
+      </div>
+      <div class="card" data-cat="corto">
+        <div class="ch"><div class="ci" style="background:#FAECE7">🎥</div><div><div class="ct">FICCI — Cartagena <span class="sc-b bn">Nacional</span></div><div class="cs">Cartagena — Abril</div></div></div>
+        <p class="cd">El festival de cine más antiguo de América Latina (1960). Incluye competencia de cortometrajes iberoamericanos con animación y plataforma de coproducción internacional.</p>
+        <div class="tags"><span class="tag t-c">Más antiguo Latam</span><span class="tag t-c">Cortometraje iberoam.</span></div>
+        <a class="cl" href="https://ficcifestival.com" target="_blank">ficcifestival.com</a>
+      </div>
+      <div class="card" data-cat="corto">
+        <div class="ch"><div class="ci" style="background:#EAF3DE">🌊</div><div><div class="ct">FICBAQ — Barranquilla <span class="sc-b bn">Nacional</span></div><div class="cs">Barranquilla — Variable</div></div></div>
+        <p class="cd">Festival Internacional de Cine de Barranquilla. Nueve días de audiovisuales y animación en salas y espacios públicos del Caribe colombiano.</p>
+        <div class="tags"><span class="tag t-g">Región Caribe</span><span class="tag t-g">Proyecciones gratuitas</span></div>
+        <a class="cl" href="http://ficbaq.com/" target="_blank">ficbaq.com</a>
+      </div>
+      <div class="card" data-cat="digital">
+        <div class="ch"><div class="ci" style="background:#E6F1FB">💻</div><div><div class="ct">Festival Internacional de la Imagen <span class="sc-b bn">Nacional</span></div><div class="cs">Manizales / Bogotá — Variable</div></div></div>
+        <p class="cd">Organizado por la U. de Caldas y la Tadeo Lozano. La sección "Cine (y) Digital" convoca animación, videoarte, XR y Net Art experimental.</p>
+        <div class="tags"><span class="tag t-b">Videoarte</span><span class="tag t-b">XR / Net Art</span><span class="tag t-b">Académico</span></div>
+        <a class="cl" href="https://festivaldelaimagen.com" target="_blank">festivaldelaimagen.com</a>
+      </div>
+      <div class="card" data-cat="digital">
+        <div class="ch"><div class="ci" style="background:#FAEEDA">🌐</div><div><div class="ct">#NarrarElFuturo — Cine & Nuevos Medios <span class="sc-b bn">Nacional</span></div><div class="cs">Colombia — Variable</div></div></div>
+        <p class="cd">Festival enfocado en narrativas digitales y nuevos medios. Espacio para animadores que trabajan con formatos emergentes e innovación narrativa.</p>
+        <div class="tags"><span class="tag t-a">Narrativas digitales</span><span class="tag t-a">Nuevos medios</span></div>
+        <a class="cl" href="https://narrarelfuturo.com/" target="_blank">narrarelfuturo.com</a>
+      </div>
+      <div class="card" data-cat="corto">
+        <div class="ch"><div class="ci" style="background:#EEEDFE">🏔️</div><div><div class="ct">Festival de Cine en las Montañas <span class="sc-b bn">Nacional</span></div><div class="cs">Salento y Filandia — Variable</div></div></div>
+        <p class="cd">Evento cinematográfico gratuito de 8 días en el Quindío. Muestras audiovisuales y producciones independientes con enfoque en formación de audiencias regionales.</p>
+        <div class="tags"><span class="tag t-p">Gratuito</span><span class="tag t-p">Regional</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FONDOS -->
+  <div id="fondos" class="section">
+    <div class="cat-bar">
+      <button class="cat-btn active" onclick="filterCards('fondos-g','all',this)">Todos</button>
+      <button class="cat-btn" onclick="filterCards('fondos-g','nacional',this)">Colombia</button>
+      <button class="cat-btn" onclick="filterCards('fondos-g','iberoamerica',this)">Iberoamérica</button>
+      <button class="cat-btn" onclick="filterCards('fondos-g','internacional',this)">Internacional</button>
+    </div>
+    <div class="grid" id="fondos-g">
+      <div class="card" data-cat="nacional">
+        <div class="ch"><div class="ci" style="background:#E6F1FB">🇨🇴</div><div><div class="ct">FDC — Fondo para el Desarrollo Cinematográfico <span class="sc-b bn">Colombia</span></div></div></div>
+        <p class="cd">Principal fondo público colombiano. Financia cortometrajes y largometrajes de animación, circulación en festivales y formación. Se alimenta de un porcentaje de cada boleta de cine vendida en el país.</p>
+        <div class="tags"><span class="tag t-b">Producción</span><span class="tag t-b">Circulación</span><span class="tag t-b">Formación</span></div>
+        <a class="cl" href="https://www.proimagenescolombia.com" target="_blank">proimagenescolombia.com</a>
+      </div>
+      <div class="card" data-cat="nacional">
+        <div class="ch"><div class="ci" style="background:#EAF3DE">🎭</div><div><div class="ct">MinCulturas — Encuentro Nacional de Animación <span class="sc-b bn">Colombia</span></div></div></div>
+        <p class="cd">Convocatoria anual para proyectos colombianos en etapa de desarrollo. Asesorías, clases magistrales y reuniones con agentes nacionales e internacionales en el marco del FICCI.</p>
+        <div class="tags"><span class="tag t-g">Desarrollo</span><span class="tag t-g">Mentorías</span></div>
+        <a class="cl" href="https://www.mincultura.gov.co" target="_blank">mincultura.gov.co</a>
+      </div>
+      <div class="card" data-cat="nacional">
+        <div class="ch"><div class="ci" style="background:#FAEEDA">📺</div><div><div class="ct">MinTIC — Abre Cámara <span class="sc-b bn">Colombia</span></div></div></div>
+        <p class="cd">Convocatoria con más de $15.300 millones anuales para proyectos audiovisuales de televisión pública. Financia hasta 65 producciones por año, incluyendo animación.</p>
+        <div class="tags"><span class="tag t-a">TV pública</span><span class="tag t-a">$15.300M COP</span></div>
+        <a class="cl" href="https://www.mintic.gov.co" target="_blank">mintic.gov.co</a>
+      </div>
+      <div class="card" data-cat="nacional">
+        <div class="ch"><div class="ci" style="background:#EEEDFE">🏢</div><div><div class="ct">GEMA <span class="sc-b bn">Colombia</span></div></div></div>
+        <p class="cd">Gremio de Empresas de Medios Audiovisuales de Colombia. Representa al sector ante instituciones nacionales e internacionales como los Premios Quirino y la Liga Iberoamericana.</p>
+        <div class="tags"><span class="tag t-p">Gremio</span><span class="tag t-p">Representación</span><span class="tag t-p">Networking</span></div>
+        <a class="cl" href="https://gemacolombia.com/" target="_blank">gemacolombia.com</a>
+      </div>
+      <div class="card" data-cat="nacional">
+        <div class="ch"><div class="ci" style="background:#FAECE7">📊</div><div><div class="ct">Bogotá Audiovisual Market (BAM) <span class="sc-b bn">Colombia</span></div></div></div>
+        <p class="cd">Mercado audiovisual que conecta el talento colombiano de animación con la industria internacional. Puerta de entrada a MIFA (Annecy) y Ventana Sur.</p>
+        <div class="tags"><span class="tag t-c">Mercado</span><span class="tag t-c">Coproducción</span></div>
+        <a class="cl" href="https://bogotamarket.com" target="_blank">bogotamarket.com</a>
+      </div>
+      <div class="card" data-cat="iberoamerica">
+        <div class="ch"><div class="ci" style="background:#EEEDFE">🌎</div><div><div class="ct">Programa IBERMEDIA <span class="sc-b bib">Iberoamérica</span></div></div></div>
+        <p class="cd">Fondo intergubernamental de 19 países para coproducción y desarrollo de animación. Requiere socios en al menos dos países miembros. Más de 1.200 proyectos apoyados en 28 años.</p>
+        <div class="tags"><span class="tag t-p">Coproducción</span><span class="tag t-p">19 países</span><span class="tag t-p">Largometraje</span></div>
+        <a class="cl" href="https://www.programaibermedia.com" target="_blank">programaibermedia.com</a>
+      </div>
+      <div class="card" data-cat="iberoamerica">
+        <div class="ch"><div class="ci" style="background:#E1F5EE">✨</div><div><div class="ct">IBERMEDIA NEXT <span class="sc-b bib">Iberoamérica</span></div></div></div>
+        <p class="cd">Línea especial para animación digital con nuevas tecnologías (VR, XR, IA). Financia hasta 150.000 € + acompañamiento valorado en 95.000 € adicionales por proyecto.</p>
+        <div class="tags"><span class="tag t-t">Hasta 150.000 €</span><span class="tag t-t">VR / XR / IA</span><span class="tag t-t">Mentorías</span></div>
+        <a class="cl" href="https://ibermedianext.com" target="_blank">ibermedianext.com</a>
+      </div>
+      <div class="card" data-cat="iberoamerica">
+        <div class="ch"><div class="ci" style="background:#FAECE7">🏅</div><div><div class="ct">Premios Quirino <span class="sc-b bib">Iberoamérica</span></div></div></div>
+        <p class="cd">Ecosistema integral de la animación iberoamericana. Incluye foro de coproducción, reconocimientos y conexión con la Liga (Pixelatl + Animation! Ventana Sur).</p>
+        <div class="tags"><span class="tag t-c">Reconocimiento</span><span class="tag t-c">Foro coproducción</span></div>
+        <a class="cl" href="https://premiosquirino.org" target="_blank">premiosquirino.org</a>
+      </div>
+      <div class="card" data-cat="internacional">
+        <div class="ch"><div class="ci" style="background:#E6F1FB">🌍</div><div><div class="ct">MIFA — Annecy <span class="sc-b bi">Internacional</span></div></div></div>
+        <p class="cd">El mercado de animación más importante del mundo. Colombia participa con delegaciones de Proimágenes, ProColombia y MinTIC. Ideal para buscar coproductores y distribuidores globales.</p>
+        <div class="tags"><span class="tag t-b">Mercado mundial</span><span class="tag t-b">Annecy, Francia</span></div>
+        <a class="cl" href="https://mifa.annecy.fr" target="_blank">mifa.annecy.fr</a>
+      </div>
+      <div class="card" data-cat="internacional">
+        <div class="ch"><div class="ci" style="background:#EAF3DE">🏙️</div><div><div class="ct">Animation! Ventana Sur <span class="sc-b bi">Internacional</span></div></div></div>
+        <p class="cd">El mercado audiovisual más importante de Latinoamérica, en Buenos Aires. Espacio clave para presentar proyectos y conectar con plataformas de streaming.</p>
+        <div class="tags"><span class="tag t-g">Buenos Aires</span><span class="tag t-g">Mercado Latam</span></div>
+        <a class="cl" href="https://www.ventana-sur.com/animation/" target="_blank">ventana-sur.com/animation</a>
+      </div>
+      <div class="card" data-cat="internacional">
+        <div class="ch"><div class="ci" style="background:#FAEEDA">🎪</div><div><div class="ct">Festival Pixelatl <span class="sc-b bi">Internacional</span></div></div></div>
+        <p class="cd">Festival y mercado de animación en Guadalajara, México. Parte de la Liga de la Animación Iberoamericana. Colombia participa activamente gracias a Proimágenes.</p>
+        <div class="tags"><span class="tag t-a">Guadalajara, México</span><span class="tag t-a">Liga Iberoam.</span></div>
+        <a class="cl" href="https://elfestival.mx/" target="_blank">elfestival.mx</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDARIO -->
+  <div id="calendario" class="section">
+    <div class="stat-g">
+      <div class="stat-c"><div class="stat-n">8+</div><div class="stat-l">Festivales activos en Colombia</div></div>
+      <div class="stat-c"><div class="stat-n">11+</div><div class="stat-l">Fondos y organizaciones</div></div>
+      <div class="stat-c"><div class="stat-n">19</div><div class="stat-l">Países en red IBERMEDIA</div></div>
+    </div>
+    <div class="tl">
+      <div class="tl-i"><div class="td" style="background:#1D9E75"></div><div class="tm">Mar</div><div><div class="tn">Festival de Animación Comfama</div><div class="tp">El Retiro, Antioquia — Convocatoria: nov-dic del año anterior</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#378ADD"></div><div class="tm">Abr</div><div><div class="tn">FICCI + Encuentro Nacional de Animación (MinCulturas)</div><div class="tp">Cartagena de Indias</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#7F77DD"></div><div class="tm">Jun</div><div><div class="tn">Festival de Animación de Annecy + MIFA</div><div class="tp">Annecy, Francia — Delegación colombiana con Proimágenes</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#BA7517"></div><div class="tm">Jul</div><div><div class="tn">Bogotá Audiovisual Market (BAM)</div><div class="tp">Bogotá — Mercado nacional con proyección internacional</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#D85A30"></div><div class="tm">Ago</div><div><div class="tn">ANDIMOTION — Festival Universitario de Animación</div><div class="tp">Bogotá — Convocatoria hasta agosto</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#639922"></div><div class="tm">Sep</div><div><div class="tn">Festival de Cine Verde de Barichara (FESTIVER)</div><div class="tp">Barichara, Santander</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#7F77DD"></div><div class="tm">Oct</div><div><div class="tn">Premios Quirino + Pixelatl</div><div class="tp">Tenerife (España) / Guadalajara (México)</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#1D9E75"></div><div class="tm">Nov</div><div><div class="tn">Animation! Ventana Sur</div><div class="tp">Buenos Aires, Argentina — Mercado clave Latam</div></div></div>
+      <div class="tl-i"><div class="td" style="background:#378ADD"></div><div class="tm">Dic</div><div><div class="tn">Bogoshorts — Festival de Cortos de Bogotá</div><div class="tp">Bogotá — Categoría animación Oscar-eligible</div></div></div>
+    </div>
+  </div>
+
+  <!-- RUTA -->
+  <div id="ruta" class="section">
+    <p class="intro-text">Hoja de ruta sugerida para egresados que quieran proyectarse en la industria de la animación.</p>
+    <div class="ruta-steps">
+      <div class="rs"><div class="sn" style="background:#E1F5EE;color:#085041">1</div><div><div class="st">Termina y pule tu portafolio</div><div class="sd">Consolida al menos 1-2 piezas terminadas. Sube a Vimeo con información técnica completa y subtítulos en español e inglés.</div></div></div>
+      <div class="rs"><div class="sn" style="background:#EEEDFE;color:#3C3489">2</div><div><div class="st">Participa en ANDIMOTION y Comfama</div><div class="sd">Son los festivales más accesibles para recién egresados. No requieren empresa jurídica. Son tu primera vitrina ante la industria.</div></div></div>
+      <div class="rs"><div class="sn" style="background:#E6F1FB;color:#0C447C">3</div><div><div class="st">Postula al FDC y Abre Cámara</div><div class="sd">Para el FDC y MinTIC es ideal aliarse con una empresa productora. Convocatorias anuales con recursos para producción y circulación.</div></div></div>
+      <div class="rs"><div class="sn" style="background:#FAEEDA;color:#633806">4</div><div><div class="st">Conecta con el BAM y el sector</div><div class="sd">El BAM es la puerta hacia mercados internacionales. Asiste, registra tu proyecto y busca alianzas con productoras establecidas.</div></div></div>
+      <div class="rs"><div class="sn" style="background:#EAF3DE;color:#27500A">5</div><div><div class="st">Apunta a IBERMEDIA y Quirino</div><div class="sd">Con un proyecto sólido y socios en otro país iberoamericano, postula a IBERMEDIA o IBERMEDIA NEXT para animación con tecnología.</div></div></div>
+      <div class="rs"><div class="sn" style="background:#FAECE7;color:#712B13">6</div><div><div class="st">Escala a mercados globales</div><div class="sd">MIFA Annecy, Ventana Sur y Pixelatl son los mercados internacionales clave. Conecta con Proimágenes para participar en misiones comerciales.</div></div></div>
+    </div>
+  </div>
+
+  <!-- GLOSARIO -->
+  <div id="glosario" class="section">
+    <p class="intro-text">Términos clave del ecosistema audiovisual y de animación que todo egresado debe conocer.</p>
+    <div class="search-bar"><input id="glos-search" placeholder="Buscar término..." oninput="filterGlosario(this.value)"></div>
+    <div class="glos-list" id="glos-list">
+      <div class="glos-item" data-term="coproducción fondo financiación internacional">
+        <div class="glos-term">Coproducción <span class="glos-cat" style="background:#EEEDFE;color:#3C3489">Industria</span></div>
+        <div class="glos-def">Proyecto audiovisual producido en conjunto por empresas de dos o más países. Es el modelo exigido por fondos como IBERMEDIA para acceder a financiación internacional.</div>
+      </div>
+      <div class="glos-item" data-term="pitch presentación proyecto desarrollo inversión">
+        <div class="glos-term">Pitch <span class="glos-cat" style="background:#E6F1FB;color:#0C447C">Industria</span></div>
+        <div class="glos-def">Presentación breve de un proyecto audiovisual ante productores, financiadores o festivales. Incluye sinopsis, concepto visual, público objetivo y presupuesto estimado.</div>
+      </div>
+      <div class="glos-item" data-term="logline argumento sinopsis guión historia">
+        <div class="glos-term">Logline <span class="glos-cat" style="background:#EAF3DE;color:#27500A">Guión</span></div>
+        <div class="glos-def">Resumen de una historia en una o dos oraciones que captura el conflicto central, el protagonista y las apuestas dramáticas. Es la primera herramienta para vender una idea.</div>
+      </div>
+      <div class="glos-item" data-term="IP propiedad intelectual derechos personaje">
+        <div class="glos-term">IP (propiedad intelectual) <span class="glos-cat" style="background:#FAEEDA;color:#633806">Legal</span></div>
+        <div class="glos-def">Los derechos sobre un personaje, historia o universo creativo. En animación, tener una IP propia permite licenciarla para merchandising, videojuegos y adaptaciones.</div>
+      </div>
+      <div class="glos-item" data-term="pipeline producción flujo trabajo animación estudio">
+        <div class="glos-term">Pipeline <span class="glos-cat" style="background:#FAECE7;color:#712B13">Producción</span></div>
+        <div class="glos-def">Flujo de trabajo estructurado en un estudio de animación: desde el diseño de personajes y storyboard hasta el render y la postproducción. Conocerlo es clave para trabajar en equipo.</div>
+      </div>
+      <div class="glos-item" data-term="selección oficial festival convocatoria programación">
+        <div class="glos-term">Selección oficial <span class="glos-cat" style="background:#E1F5EE;color:#085041">Festivales</span></div>
+        <div class="glos-def">Cuando un festival elige una obra para ser proyectada en su programación. Ser parte de la selección oficial ya es un reconocimiento que se puede incluir en el portafolio profesional.</div>
+      </div>
+      <div class="glos-item" data-term="oscar goya calificador elegible premio festival">
+        <div class="glos-term">Festival calificador <span class="glos-cat" style="background:#E1F5EE;color:#085041">Festivales</span></div>
+        <div class="glos-def">Festival reconocido por academias como la de Hollywood (Oscar) o España (Goya) cuyo premio hace elegible a una obra para nominación. Bogoshorts es calificador para ambos premios.</div>
+      </div>
+      <div class="glos-item" data-term="stop motion animación técnica fotograma objeto físico claymation">
+        <div class="glos-term">Stop motion <span class="glos-cat" style="background:#EEEDFE;color:#3C3489">Técnica</span></div>
+        <div class="glos-def">Técnica de animación que consiste en fotografiar objetos físicos movidos ligeramente entre cada toma para crear ilusión de movimiento. Incluye claymation y animación de muñecos.</div>
+      </div>
+      <div class="glos-item" data-term="CGI 3D computador digital render blender maya">
+        <div class="glos-term">CGI <span class="glos-cat" style="background:#EEEDFE;color:#3C3489">Técnica</span></div>
+        <div class="glos-def">Computer Generated Imagery. Imágenes generadas por computador en 3D. Es la técnica predominante en la animación industrial. Herramientas: Blender, Maya, Cinema 4D.</div>
+      </div>
+      <div class="glos-item" data-term="motion graphics diseño animado tipografía publicidad redes">
+        <div class="glos-term">Motion graphics <span class="glos-cat" style="background:#EEEDFE;color:#3C3489">Técnica</span></div>
+        <div class="glos-def">Animación de elementos gráficos y tipografía. Es una de las salidas laborales más demandadas para egresados, especialmente en publicidad, televisión y redes sociales.</div>
+      </div>
+      <div class="glos-item" data-term="showreel demo reel portafolio trabajo empleo vimeo">
+        <div class="glos-term">Showreel / Demo reel <span class="glos-cat" style="background:#E6F1FB;color:#0C447C">Portafolio</span></div>
+        <div class="glos-def">Video corto (1-3 minutos) que recopila los mejores trabajos de un animador. Es la primera herramienta para buscar empleo o clientes. Debe mostrar versatilidad técnica y calidad narrativa.</div>
+      </div>
+      <div class="glos-item" data-term="FDC fondo desarrollo cinematográfico convocatoria colombia proimagenes">
+        <div class="glos-term">FDC <span class="glos-cat" style="background:#FAEEDA;color:#633806">Financiación</span></div>
+        <div class="glos-def">Fondo para el Desarrollo Cinematográfico. Principal mecanismo de financiación pública del cine y la animación en Colombia. Administrado por Proimágenes Colombia con recursos de la Ley de Cine (2003).</div>
+      </div>
+      <div class="glos-item" data-term="IBERMEDIA fondo iberoamerica coproducción internacional países">
+        <div class="glos-term">IBERMEDIA <span class="glos-cat" style="background:#EEEDFE;color:#3C3489">Financiación</span></div>
+        <div class="glos-def">Fondo iberoamericano de apoyo a la coproducción cinematográfica y de animación. Integrado por 19 países. Requiere asociarse con productoras de otro país miembro para acceder a sus ayudas.</div>
+      </div>
+      <div class="glos-item" data-term="XR realidad extendida virtual aumentada mixta inmersiva">
+        <div class="glos-term">XR (realidad extendida) <span class="glos-cat" style="background:#FAECE7;color:#712B13">Tecnología</span></div>
+        <div class="glos-def">Término que engloba VR (realidad virtual), AR (aumentada) y MR (mixta). Es una de las tecnologías prioritarias en convocatorias como IBERMEDIA NEXT y el Festival Internacional de la Imagen.</div>
+      </div>
+      <div class="glos-item" data-term="storyboard planificación visual secuencia escenas dibujo">
+        <div class="glos-term">Storyboard <span class="glos-cat" style="background:#FAECE7;color:#712B13">Producción</span></div>
+        <div class="glos-def">Secuencia de ilustraciones que representa escena por escena el desarrollo de una animación antes de producirla. Es la hoja de ruta visual del proyecto y herramienta esencial en cualquier pitch.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Guía elaborada para egresados del Tecnólogo en Animación Digital — SENA · 2026</div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function filterCards(gridId, cat, btn) {
+  btn.closest('.cat-bar').querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(gridId).querySelectorAll('.card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+function filterGlosario(val) {
+  const v = val.toLowerCase();
+  document.querySelectorAll('.glos-item').forEach(item => {
+    const text = (item.dataset.term + ' ' + item.textContent).toLowerCase();
+    item.style.display = text.includes(v) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
